@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI News Aggregator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AI News Aggregator</h1>
+            <p class="subtitle">Latest news on AI in Finance, Accounting, and Marketing</p>
+        </header>
+
+        <div class="controls">
+            <button id="refreshBtn" class="refresh-btn">Refresh All</button>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-category="all">All</button>
+                <button class="filter-btn" data-category="finance">Finance AI</button>
+                <button class="filter-btn" data-category="accounting">Accounting AI</button>
+                <button class="filter-btn" data-category="marketing">Marketing AI</button>
+            </div>
+        </div>
+
+        <div id="loading" class="loading">
+            <div class="spinner"></div>
+            <p>Loading articles...</p>
+        </div>
+
+        <div id="error" class="error" style="display: none;">
+            <p>Error loading articles. Please try again.</p>
+        </div>
+
+        <div class="news-grid" id="newsGrid">
+            <!-- Articles will be inserted here -->
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
