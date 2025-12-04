@@ -7,7 +7,7 @@
 
 body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: #2638C4;
     min-height: 100vh;
     padding: 20px;
     color: #333;
@@ -49,7 +49,7 @@ header h1 {
 
 .refresh-btn {
     background: white;
-    color: #667eea;
+    color: #2638C4;
     border: none;
     padding: 12px 24px;
     border-radius: 8px;
@@ -76,8 +76,8 @@ header h1 {
 }
 
 .filter-btn {
-    background: rgba(255, 255, 255, 0.2);
-    color: white;
+    background: white;
+    color: #2638C4;
     border: 2px solid white;
     padding: 10px 20px;
     border-radius: 25px;
@@ -85,16 +85,17 @@ header h1 {
     font-weight: 600;
     cursor: pointer;
     transition: all 0.3s ease;
-    backdrop-filter: blur(10px);
 }
 
 .filter-btn:hover {
-    background: rgba(255, 255, 255, 0.3);
+    background: #f0f0f0;
+    color: #2638C4;
 }
 
 .filter-btn.active {
-    background: white;
-    color: #667eea;
+    background: #2638C4;
+    color: white;
+    border-color: #2638C4;
 }
 
 /* Loading Indicator */
@@ -196,17 +197,17 @@ header h1 {
 }
 
 .category-badge.finance {
-    background: #4CAF50;
+    background: #2638C4;
     color: white;
 }
 
 .category-badge.accounting {
-    background: #2196F3;
+    background: #4A5FD1;
     color: white;
 }
 
 .category-badge.marketing {
-    background: #FF9800;
+    background: #1B2A96;
     color: white;
 }
 
@@ -229,7 +230,7 @@ header h1 {
 }
 
 .article-title a:hover {
-    color: #667eea;
+    color: #2638C4;
 }
 
 .article-description {
@@ -257,7 +258,7 @@ header h1 {
 }
 
 .read-more {
-    color: #667eea;
+    color: #2638C4;
     text-decoration: none;
     font-weight: 600;
     font-size: 0.9rem;
@@ -265,7 +266,7 @@ header h1 {
 }
 
 .read-more:hover {
-    color: #764ba2;
+    color: #1B2A96;
 }
 
 /* No Articles Message */
