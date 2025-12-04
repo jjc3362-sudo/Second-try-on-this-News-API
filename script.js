@@ -15,10 +15,13 @@ let currentFilter = 'all';
 
 // DOM Elements
 const newsGrid = document.getElementById('newsGrid');
-const loading = document.getElementById('loading');
+const loadingState = document.getElementById('loadingState');
+const articlesSection = document.getElementById('articlesSection');
 const errorDiv = document.getElementById('error');
 const refreshBtn = document.getElementById('refreshBtn');
 const filterButtons = document.querySelectorAll('.filter-btn');
+const sectionTitle = document.getElementById('sectionTitle');
+const resultsCount = document.getElementById('resultsCount');
 
 // Initialize app
 document.addEventListener('DOMContentLoaded', () => {
@@ -30,14 +33,26 @@ document.addEventListener('DOMContentLoaded', () => {
 function setupEventListeners() {
     refreshBtn.addEventListener('click', () => {
         allArticles = [];
+        currentFilter = 'all';
+        filterButtons.forEach(btn => {
+            if (btn.dataset.category === 'all') {
+                btn.classList.add('active');
+            } else {
+                btn.classList.remove('active');
+            }
+        });
         loadAllNews();
     });
 
     filterButtons.forEach(btn => {
         btn.addEventListener('click', (e) => {
+            // Handle clicks on child elements
+            const button = e.target.closest('.filter-btn');
+            if (!button) return;
+
             filterButtons.forEach(b => b.classList.remove('active'));
-            e.target.classList.add('active');
-            currentFilter = e.target.dataset.category;
+            button.classList.add('active');
+            currentFilter = button.dataset.category;
             displayArticles();
         });
     });
@@ -101,6 +116,10 @@ async function loadAllNews() {
             new Date(b.published_at) - new Date(a.published_at)
         );
 
+        // Update stats
+        updateStats();
+
+        // Display articles
         displayArticles();
     } catch (error) {
         console.error('Error loading news:', error);
@@ -110,18 +129,56 @@ async function loadAllNews() {
     }
 }
 
+// Update statistics bar
+function updateStats() {
+    const financeCount = allArticles.filter(a => a.aiCategory === 'finance').length;
+    const accountingCount = allArticles.filter(a => a.aiCategory === 'accounting').length;
+    const marketingCount = allArticles.filter(a => a.aiCategory === 'marketing').length;
+    const totalCount = allArticles.length;
+
+    // Update stats bar
+    document.getElementById('totalCount').textContent = totalCount;
+    document.getElementById('financeCount').textContent = financeCount;
+    document.getElementById('accountingCount').textContent = accountingCount;
+    document.getElementById('marketingCount').textContent = marketingCount;
+
+    // Update filter button counts
+    document.getElementById('allCount').textContent = totalCount;
+    document.getElementById('financeFilterCount').textContent = financeCount;
+    document.getElementById('accountingFilterCount').textContent = accountingCount;
+    document.getElementById('marketingFilterCount').textContent = marketingCount;
+}
+
 // Display articles based on current filter
 function displayArticles() {
     const filteredArticles = currentFilter === 'all'
         ? allArticles
         : allArticles.filter(article => article.aiCategory === currentFilter);
 
-    if (filteredArticles.length === 0) {
-        newsGrid.innerHTML = '<div class="no-articles">No articles found</div>';
-        return;
-    }
+    // Update section title
+    const titles = {
+        all: 'All Articles',
+        finance: 'Finance AI Articles',
+        accounting: 'Accounting AI Articles',
+        marketing: 'Marketing AI Articles'
+    };
+    sectionTitle.textContent = titles[currentFilter] || 'Articles';
 
-    newsGrid.innerHTML = filteredArticles.map(article => createArticleCard(article)).join('');
+    // Update results count
+    const articleText = filteredArticles.length === 1 ? 'article' : 'articles';
+    resultsCount.textContent = `${filteredArticles.length} ${articleText}`;
+
+    // Display articles
+    if (filteredArticles.length === 0) {
+        newsGrid.innerHTML = `
+            <div class="no-articles">
+                <p>No articles found</p>
+                <small>Try selecting a different category or refresh to load new articles</small>
+            </div>
+        `;
+    } else {
+        newsGrid.innerHTML = filteredArticles.map(article => createArticleCard(article)).join('');
+    }
 }
 
 // Create HTML for an article card
@@ -154,7 +211,7 @@ function createArticleCard(article) {
                 <div class="article-footer">
                     <time class="article-date">${publishedDate}</time>
                     <a href="${article.url}" target="_blank" rel="noopener noreferrer" class="read-more">
-                        Read More →
+                        Read Article
                     </a>
                 </div>
             </div>
@@ -172,14 +229,20 @@ function getCategoryBadge(category) {
     return badges[category] || '';
 }
 
-// Show/hide loading indicator
+// Show/hide loading state
 function showLoading(show) {
-    loading.style.display = show ? 'flex' : 'none';
+    if (show) {
+        loadingState.style.display = 'block';
+        articlesSection.style.display = 'none';
+    } else {
+        loadingState.style.display = 'none';
+        articlesSection.style.display = 'block';
+    }
 }
 
 // Show error message
 function showError() {
-    errorDiv.style.display = 'block';
+    errorDiv.style.display = 'flex';
 }
 
 // Hide error message
